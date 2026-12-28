@@ -407,6 +407,14 @@ function rulesOutfit(occ, wx) {
 }
 
 /* ---------------- outfit rendering ---------------- */
+function missingSlotsHTML(picks) {
+  const has = t => picks.some(p => p.type === t);
+  const missing = [];
+  if (!has("dress")) { if (!has("top")) missing.push("a top (shirt/tee)"); if (!has("bottom")) missing.push("a bottom (pants/jeans/skirt)"); }
+  if (!has("shoes")) missing.push("shoes");
+  if (!missing.length) return "";
+  return `<p class="why"><strong>Incomplete look:</strong> your wardrobe has no ${missing.join(" or ")} yet, so matching could only pick what exists. Add each piece separately in the Add tab — one photo = one piece, and set its Type correctly (a full-set photo counts as just one piece).</p>`;
+}
 function renderOutfit(outfit, occ, wx) {
   currentOutfit = outfit;
   const picks = outfit.itemIds.map(id => items.find(i => i.id === id)).filter(Boolean);
@@ -421,6 +429,7 @@ function renderOutfit(outfit, occ, wx) {
           ${visualHTML(it)}<h3>${escapeHTML(it.name)}</h3><p>${escapeHTML(it.color)} · ${escapeHTML(it.pattern)}</p></div>`).join("")}
       </div>
       <p class="why">${escapeHTML(outfit.why)}</p>
+      ${missingSlotsHTML(picks)}
       <div class="outfit-actions">
         <button class="btn btn-ai" id="wearOutfitBtn">Wear this today</button>
         <button class="btn btn-ghost" id="shuffleBtn">Shuffle</button>
