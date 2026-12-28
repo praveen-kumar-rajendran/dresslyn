@@ -141,3 +141,10 @@ docs/images/                     screenshots used in the guides
 ## Licence
 
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Praveen Kumar.
+## Download the skill
+
+- Claude / desktop agents: https://praveen-kumar-rajendran.github.io/dresslyn/dist/dresslyn-skill.zip
+- Gemini: https://praveen-kumar-rajendran.github.io/dresslyn/dist/gemini-skill.md
+- ChatGPT (experimental): https://praveen-kumar-rajendran.github.io/dresslyn/dist/chatgpt-plugin.zip
+- Muse: https://praveen-kumar-rajendran.github.io/dresslyn/dist/muse-install-prompt.txt
+- Any other AI: https://praveen-kumar-rajendran.github.io/dresslyn/dist/any-ai-prompt.txt

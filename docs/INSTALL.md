@@ -149,3 +149,10 @@ The MCP server runs only on your computer and makes no network calls. The skill 
 - **Moving to a new phone/computer:** export the backup JSON on the old device, open Dresslyn on the new device, then Wardrobe → **Import**. Your AI key is not in the backup — reconnect your AI on the new device.
 - **Install option missing:** use Safari on iPhone/iPad (Share → Add to Home Screen) and Chrome/Edge on Android/Windows; in-app browsers often hide install options — open the link in the real browser first.
 - **ChatGPT plugin upload rejected:** the plugin package is experimental — verify the current format in OpenAI's plugin documentation before relying on it.
+## Download the skill
+
+- Claude / desktop agents: https://praveen-kumar-rajendran.github.io/dresslyn/dist/dresslyn-skill.zip
+- Gemini: https://praveen-kumar-rajendran.github.io/dresslyn/dist/gemini-skill.md
+- ChatGPT (experimental): https://praveen-kumar-rajendran.github.io/dresslyn/dist/chatgpt-plugin.zip
+- Muse: https://praveen-kumar-rajendran.github.io/dresslyn/dist/muse-install-prompt.txt
+- Any other AI: https://praveen-kumar-rajendran.github.io/dresslyn/dist/any-ai-prompt.txt
