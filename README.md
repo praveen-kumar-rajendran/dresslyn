@@ -154,3 +154,6 @@ MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Praveen Kumar.
 
 
 **Updating never deletes your wardrobe.** App/skill updates replace code and instructions only — your photos and wardrobe data stay where they are (device / local file / your AI chat). Still, export a backup before big updates.
+
+
+**Your photos: one-time upload, local copy.** Upload each clothing photo once; Dresslyn keeps a local copy on your device (app) or your computer/AI chat (skill) — there is no Dresslyn server copy, and updates never delete it. But if you delete app data, clear browser storage, delete the AI chat or local wardrobe file, that copy is gone and photos must be uploaded again. Export a backup regularly (Wardrobe → Export backup) and Import to restore.
