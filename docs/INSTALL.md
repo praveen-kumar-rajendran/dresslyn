@@ -2,6 +2,9 @@
 
 > **Live app:** https://praveen-kumar-rajendran.github.io/dresslyn/
 >
+
+> **Two ways to get AI suggestions:** in the PWA app, connect your AI in the **AI Hub** tab — that connection is needed for AI matching, photo auto-tagging and stylist chat (without it, built-in styling rules still match outfits, no AI needed). Or skip the app entirely and use the **Dresslyn skill** directly inside Muse, Claude, Gemini or ChatGPT — see "Download the skill" below.
+
 > **Repository:** https://github.com/praveen-kumar-rajendran/dresslyn
 
 Prefer a printable guide? See [Dresslyn-User-Guide.pdf](Dresslyn-User-Guide.pdf).

@@ -2,6 +2,9 @@
 
 **Your AI dresser. Photograph your clothes, connect your own AI, and get a daily outfit matched to the occasion and the weather.**
 
+
+> **Two ways to get AI suggestions:** in the PWA app, connect your AI in the **AI Hub** tab — that connection is needed for AI matching, photo auto-tagging and stylist chat (without it, built-in styling rules still match outfits, no AI needed). Or skip the app entirely and use the **Dresslyn skill** directly inside Muse, Claude, Gemini or ChatGPT — see "Download the skill" below.
+
 Dresslyn runs everywhere — Windows, Mac, iPhone and Android — with no server, no accounts and no subscriptions. Your wardrobe and your AI key stay on your device. There is no Dresslyn backend to call home to, because there isn't one.
 
 > **Live app:** [https://praveen-kumar-rajendran.github.io/dresslyn/](https://praveen-kumar-rajendran.github.io/dresslyn/) — open it on any device, then choose "Add to Home Screen" / "Install app".
