@@ -1,0 +1,18 @@
+# Personal data — never commit wardrobe or keys
+wardrobe.json
+*.backup.json
+dresslyn-backup.json
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies / build noise (project is dependency-free; just in case)
+node_modules/
+
+# Local preview screenshots
+preview/

@@ -1,0 +1,33 @@
+Set up Dresslyn for me, please.
+
+Dresslyn is my personal wardrobe and daily-outfit assistant: catalogue my
+clothes from photos, then suggest one good outfit a day with brief reasoning.
+
+Please do this, step by step, and confirm each step before moving on:
+
+1. Get the Dresslyn code from the GitHub repository
+   praveen-kumar-rajendran/dresslyn (https://github.com/praveen-kumar-rajendran/dresslyn).
+   The live web app is https://praveen-kumar-rajendran.github.io/dresslyn/
+   Fetch a local copy onto your computer; do not publish or push anything.
+2. Serve the web app (PWA) locally, e.g. "npx serve ." or
+   "python3 -m http.server 8000" from the repo folder, and give me the
+   link plus phone install steps (iPhone Safari: Share -> Add to Home
+   Screen; Android Chrome: menu -> Install app).
+3. Configure the local MCP server from mcp/server.mjs in the repo, with
+   DRESSLYN_DATA pointing at a data folder outside the repo, and verify
+   it by listing my wardrobe (empty at first is fine).
+4. Help me connect my own AI for photo tagging and outfit matching:
+   OpenRouter sign-in inside the app, or my own pasted key, or a local
+   Ollama/LM Studio endpoint. Keys stay on my device — never ask me to
+   paste a key into chat, and never commit keys or wardrobe data.
+5. Ask me for photos of my clothes, tag each item (type, colour, pattern,
+   occasions, seasons, formality), show me the tags to correct, and save
+   the wardrobe. Keep it exportable as Dresslyn JSON:
+   {"version":1,"items":[{"id":"item-001","name":"Navy checked shirt","type":"shirt","color":"navy","pattern":"checked","occasions":["work"],"seasons":["all"],"formality":"smart-casual","favourite":false,"wears":[]}],"outfits":[]}
+6. After setup, be my daily stylist: when I ask what to wear, check the
+   occasion, weather, and what I wore recently, suggest one complete
+   outfit from my wardrobe, explain briefly why it works, and record what
+   I actually wore.
+
+Safety: ask before deleting anything, never share my photos or wardrobe
+anywhere, and never commit wardrobe data or keys to git.

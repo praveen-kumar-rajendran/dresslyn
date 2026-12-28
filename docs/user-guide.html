@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Dresslyn — User Guide</title>
+<style>
+@page { size: A4; margin: 16mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:#171412; background:#fff; line-height:1.42; font-size:10.2pt; margin:0; }
+h1,h2,h3 { font-family: Georgia, "Times New Roman", serif; line-height:1.15; }
+h2 { font-size:20pt; margin:0 0 8px; } h2 em { color:#c05621; font-style:italic; }
+h3 { font-size:13pt; margin:14px 0 5px; }
+p,li { color:#3d362f; } ul,ol { padding-left:20px; } li { margin:4px 0; }
+.eyebrow { letter-spacing:.22em; text-transform:uppercase; font-size:8.5pt; color:#9c4419; font-weight:700; }
+.rule { border:0; border-top:1px solid #e3d9cc; margin:14px 0; }
+.page { page-break-after: always; } .page:last-child { page-break-after: auto; }
+.cover { background:#171412; color:#f6f1ea; border-radius:18px; padding:34px 38px 28px; min-height:0; }
+.cover .logo { width:74px; height:74px; border-radius:50%; background:#f6f1ea; color:#171412; font-family:Georgia,serif; font-size:42pt; display:flex; align-items:center; justify-content:center; }
+.cover .logo span { color:#c05621; font-size:20pt; margin-left:-6px; margin-top:-24px; }
+.cover h1 { font-size:52pt; margin:26px 0 6px; } .cover h1 em { color:#e08a5a; }
+.cover p { color:#e8ded1; font-size:13pt; max-width:32em; }
+.cover img { width:165px; border-radius:16px; margin-top:22px; border:1px solid #453b32; }
+.cover .foot { margin-top:24px; font-size:9.5pt; color:#b9ab9a; letter-spacing:.14em; text-transform:uppercase; }
+.card { background:#f6f1ea; border:1px solid #e3d9cc; border-radius:14px; padding:16px 18px; margin:12px 0; }
+.card h3 { margin-top:0; }
+.grid { display:flex; gap:14px; } .grid > div { flex:1; }
+img.shot { width:46%; display:block; margin:8px auto; border-radius:12px; border:1px solid #e3d9cc; }
+img.phone { width:158px; display:block; margin:10px auto; border-radius:16px; border:1px solid #e3d9cc; }
+.caption { text-align:center; font-size:9pt; color:#7a6f62; margin-top:4px; }
+table { width:100%; border-collapse:collapse; margin:10px 0; font-size:10.5pt; }
+th,td { text-align:left; padding:8px 10px; border-bottom:1px solid #e3d9cc; vertical-align:top; }
+th { letter-spacing:.12em; text-transform:uppercase; font-size:8.5pt; color:#9c4419; }
+code { background:#f1e9dd; padding:1px 6px; border-radius:6px; font-size:9.5pt; }
+pre { background:#171412; color:#f6f1ea; padding:12px 14px; border-radius:10px; font-size:9.5pt; overflow:hidden; }
+pre code { background:none; color:inherit; padding:0; }
+.note { border-left:3px solid #c05621; padding:5px 12px; background:#faf5ec; margin:9px 0; }
+p { margin:6px 0; }
+.small { font-size:9.5pt; color:#7a6f62; }
+.prompt { background:#faf5ec; border:1px solid #e3d9cc; border-radius:10px; padding:8px 12px; margin:6px 0; font-style:italic; color:#3d362f; }
+h4 { font-family:Georgia,serif; font-size:11.5pt; margin:10px 0 3px; color:#9c4419; }
+</style></head><body>
+
+<section class="page"><div class="cover">
+  <div class="logo">D<span>⌒</span></div>
+  <p class="eyebrow" style="color:#e08a5a">User guide</p>
+  <h1>Dress<em>lyn</em></h1>
+  <p>Your AI dresser. Photograph your clothes, connect your own AI, and get a daily outfit matched to the occasion and the weather — on Windows, Mac, iPhone and Android.</p>
+  <p>No server. No accounts. No subscriptions. Your wardrobe and your AI key stay on your device.</p>
+  <img src="images/mobile-hero.png" alt="Dresslyn on a phone">
+  <p class="foot">Install · Connect AI · Dress well</p>
+</div></section>
+
+<section class="page">
+  <p class="eyebrow">Start here</p><h2>Where is the <em>app screen</em> (UI)?</h2><hr class="rule">
+  <p>Dresslyn can be used in two ways: as a <strong>visual app with a screen</strong> (wardrobe grid, outfit cards and buttons), or as a <strong>chat stylist inside your AI app</strong> (words only, no Dresslyn screen). Here is exactly where you see what:</p>
+  <table><tr><th>Where you use Dresslyn</th><th>App screen?</th><th>How to see / use it</th></tr>
+  <tr><td><strong>Phone (iPhone / Android)</strong></td><td><strong>Yes — full visual UI</strong></td><td>Open <a href="https://praveen-kumar-rajendran.github.io/dresslyn/">https://praveen-kumar-rajendran.github.io/dresslyn/</a> in Safari (iPhone) or Chrome (Android), then <strong>Add to Home Screen</strong> / <strong>Install app</strong>. Full Dresslyn screen: wardrobe grid, outfit cards, buttons. Works without AI too.</td></tr>
+  <tr><td><strong>Windows / Mac</strong></td><td><strong>Yes — full visual UI</strong></td><td>Open the same link in Chrome/Edge and click the <strong>Install app</strong> icon in the address bar — Dresslyn opens in its own desktop app window. Or just use it in a browser tab.</td></tr>
+  <tr><td><strong>Claude / Gemini / ChatGPT mobile skill</strong></td><td><strong>No — chat only</strong></td><td>The skill lives inside your AI app's chat. Send clothing photos, ask in words, answers come back as text. No wardrobe grid or buttons inside Claude/Gemini/ChatGPT. For the visual UI, tap the app link and install Dresslyn on your phone; wardrobe moves via export/import.</td></tr>
+  <tr><td><strong>Muse (mobile)</strong></td><td><strong>Yes, inside Muse</strong></td><td>Your Muse can build a wardrobe Space — a real visual screen — on its computer, opening inside the Muse app on your phone. You can also install the phone app from the link above.</td></tr>
+  <tr><td><strong>Desktop AI agents</strong> (Claude Code, Codex, Gemini CLI, Cursor)</td><td><strong>Yes — full visual UI</strong></td><td>Install the skill, tell your agent "Set up my dress app" — it sets Dresslyn up on your computer and opens the full UI locally in your browser.</td></tr>
+  <tr><td><strong>Local MCP server</strong></td><td><strong>No screen of its own</strong></td><td>The engine desktop agents talk to behind the scenes; it reads/updates your wardrobe file. You see results through your agent or the app screen.</td></tr></table>
+  <div class="note"><strong>Want the visual app? Install from the app link. Want to just chat with a stylist? Use the skill in your AI app. Both share the same wardrobe via export/import.</strong></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Start here</p><h2>What <em>Dresslyn</em> is</h2><hr class="rule">
+  <p>Most of us own plenty of clothes and still stare at the wardrobe every morning. Dresslyn remembers what you own, what you wore recently, and what goes together — then decides for you, with reasons.</p>
+  <div class="grid">
+    <div class="card"><h3>AI-first matching</h3><p>Connect your own AI and it styles from your actual wardrobe, explains the combination, and chats like a stylist.</p></div>
+    <div class="card"><h3>Photo auto-tagging</h3><p>Snap a shirt; your AI detects type, colour, pattern, formality and occasions. You just confirm.</p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Bring your own AI</h3><p>One-click OpenRouter sign-in with free models, a pasted key for popular providers, or a local model on your computer.</p></div>
+    <div class="card"><h3>No AI? Still works</h3><p>Built-in styling rules handle colour harmony, occasion, weather layers and recent-repeat avoidance.</p></div>
+  </div>
+  <h3>Three doors, same wardrobe</h3>
+  <table><tr><th>Door</th><th>Who it's for</th><th>How</th></tr>
+  <tr><td><strong>1. Web app (PWA)</strong></td><td>Everyone</td><td>Open the app link and install it to the home screen or desktop.</td></tr>
+  <tr><td><strong>2. Agent skill</strong></td><td>Desktop agents &amp; mobile AI apps</td><td>Your AI agent sets the app up, or becomes your in-chat stylist.</td></tr>
+  <tr><td><strong>3. Local MCP</strong></td><td>Desktop agents</td><td>A small tool server on your computer that reads/updates your wardrobe.</td></tr></table>
+  <img class="shot" src="images/desktop-today.png" alt="Dresslyn Today screen on desktop">
+  <p class="caption">Today: occasion, weather, and your matched outfit.</p>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Install</p><h2>Install on <em>any device</em></h2><hr class="rule">
+  <div class="note"><strong>Live app:</strong> <a href="https://praveen-kumar-rajendran.github.io/dresslyn/">https://praveen-kumar-rajendran.github.io/dresslyn/</a><br><strong>Repository:</strong> <a href="https://github.com/praveen-kumar-rajendran/dresslyn">https://github.com/praveen-kumar-rajendran/dresslyn</a></div>
+  <h3>iPhone / iPad</h3><ol><li>Open the Dresslyn link in <strong>Safari</strong> (not an in-app browser).</li><li>Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> → <strong>Add</strong>.</li><li>Open Dresslyn from the new home-screen icon and add your wardrobe there.</li></ol>
+  <h3>Android</h3><ol><li>Open the link in <strong>Chrome</strong>.</li><li>Tap the menu (⋮) → <strong>Install app</strong> (or "Add to Home screen").</li><li>Launch Dresslyn from your app drawer/home screen.</li></ol>
+  <h3>Windows</h3><ol><li>Open the link in <strong>Edge or Chrome</strong>.</li><li>Click the address-bar install icon, or menu → <strong>Apps → Install Dresslyn</strong>.</li><li>It gets a Start-menu entry and its own window.</li></ol>
+  <h3>Mac</h3><ol><li><strong>Safari:</strong> File → <strong>Add to Dock</strong>.</li><li><strong>Chrome:</strong> click the address-bar install icon.</li></ol>
+  <h3>First run</h3>
+  <p>A small demo wardrobe is seeded so matching works immediately. Try a match, then add your own pieces and tap <strong>Clear demo</strong> on the Today banner.</p>
+</section>
+
+<section class="page">
+  <p class="eyebrow">AI Hub</p><h2>Connect <em>your AI</em></h2><hr class="rule">
+  <img class="phone" src="images/mobile-ai.png" alt="Dresslyn AI Hub">
+  <p class="caption">The AI Hub: connect, choose model, test &amp; save.</p>
+  <h3>Option 1 — OpenRouter one-click (recommended)</h3>
+  <ol><li>Open the <strong>AI Hub</strong> tab and tap <strong>Connect with OpenRouter</strong>.</li><li>Sign in and approve. Dresslyn receives a key for your account and stores it only in your browser.</li><li>Free models are the default for photo tagging, matching and stylist chat.</li></ol>
+  <h3>Option 2 — Paste a key</h3>
+  <p>Choose a preset (OpenAI, Gemini, Groq, DeepSeek) or any OpenAI-compatible base URL, paste your key, confirm the vision model (photo tagging) and text model (matching/chat), save, then <strong>Test connection</strong>.</p>
+  <h3>Option 3 — Local AI (private, free, offline)</h3>
+  <p>Run <strong>Ollama</strong> (<code>http://localhost:11434/v1</code>) or <strong>LM Studio</strong> (<code>http://localhost:1234/v1</code>) on the same computer, pick the preset, save and test. If the test fails, enable CORS: allow this site's origin in Ollama's settings, or turn on <strong>Enable CORS</strong> in LM Studio's server settings.</p>
+  <div class="note">Disconnect any time in the AI Hub — it wipes the key from the device. If AI is unavailable or rate-limited, Dresslyn falls back to built-in rules and labels the result.</div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Daily use</p><h2>Wardrobe &amp; <em>matching</em></h2><hr class="rule">
+  <img class="shot" src="images/desktop-wardrobe.png" alt="Dresslyn wardrobe">
+  <p class="caption">Your wardrobe, with favourites, wear history and backup tools.</p>
+  <h3>Add clothes</h3>
+  <ol><li><strong>Add item</strong> → take or upload a photo.</li><li>Optionally tap <strong>Auto-tag with my AI</strong>.</li><li>Confirm name, type, colour, pattern, formality, occasions and seasons, then save.</li></ol>
+  <h3>Get today's outfit</h3>
+  <ol><li>On <strong>Today</strong>, pick an occasion: office, casual, date, travel or party.</li><li>Set temperature/condition manually, or fetch weather by city.</li><li>Tap <strong>Match my outfit</strong> (built-in rules) or <strong>Ask my AI stylist</strong>.</li><li>Shuffle for alternatives, save favourite outfits, chat for a tweak ("relaxed, no black today"), and mark pieces worn so recent repeats are avoided.</li></ol>
+  <h3>Look after your data</h3>
+  <ul><li>Search/filter pieces, mark favourites, edit or delete from the Wardrobe tab.</li>
+  <li><strong>Export backup</strong> downloads a JSON file; <strong>Import</strong> restores it on another device. Your AI key is never in the backup.</li>
+  <li>Dark mode follows your device, with a toggle in the header.</li></ul>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Mobile AI apps</p><h2>Use Dresslyn in your <em>mobile AI app</em></h2><hr class="rule">
+  <p>You don't need the web app open to get dressed. Install the Dresslyn skill in the AI app already on your phone — Claude, Gemini, ChatGPT or Muse — and it becomes your in-chat stylist: you send photos of your clothes, it tags and remembers them, and every morning you just ask what to wear.</p>
+  <div class="note"><strong>Skill = chat, app link = screen.</strong> Inside Claude, Gemini and ChatGPT there is no Dresslyn app screen, wardrobe grid or buttons — it is words and photos in chat only. For the visual UI on your phone, install Dresslyn from the app link (Add to Home Screen / Install app); your wardrobe moves between chat and app via export/import. Muse is the exception (wardrobe Space screen inside the Muse app).</div>
+  <h3>How it works in chat (every app)</h3>
+  <ol>
+    <li><strong>Install once</strong> using the steps for your app below. The skill lives in your AI account, so it follows you to every phone and computer where you're signed in.</li>
+    <li><strong>First-time setup:</strong> open a chat, call the skill, and send photos of your clothes — one item per photo works best, laid flat or hanging, in good light. The AI replies with tags for each piece (type, colour, pattern, formality, occasions) and asks you to confirm or correct them. It keeps the confirmed list as your wardrobe.</li>
+    <li><strong>Daily use:</strong> ask in plain words, with occasion and weather. It picks from your wardrobe, avoids what you wore recently, and explains the combination.</li>
+  </ol>
+  <div class="prompt">"What should I wear to office today? 28°C and sunny."</div>
+  <div class="prompt">"Add this shirt" (with a photo) · "Shuffle, something else" · "I wore the navy shirt today" · "Date night tonight, smart but relaxed."</div>
+  <h3>Moving your wardrobe between chat and the web app</h3>
+  <p>Ask your AI: <em>"Export my wardrobe as Dresslyn JSON."</em> Save the file it gives you, then in the Dresslyn web app open <strong>Wardrobe → Import</strong>. Going the other way, tap <strong>Wardrobe → Export backup</strong> in the web app and attach that JSON file to your AI chat with <em>"Import this wardrobe."</em> Same format everywhere — photos stay on your device; the JSON carries names and tags.</p>
+  <div class="note"><strong>Honest limits:</strong> a skill lives in your AI account, not your phone's OS; it cannot install a native app and only knows clothes you show it. For the visual wardrobe, install the web app (Install page) and use both.</div>
+  <h3>Claude (iPhone / Android / web)</h3>
+  <h4>Install</h4>
+  <ol><li>Get <code>dist/dresslyn-skill.zip</code> from the project.</li>
+  <li>On the web or desktop app: <strong>Customize → Skills → + → Create skill → Upload a skill</strong>, and choose the zip. (Upload is a web/desktop step; you only do it once.)</li>
+  <li>The skill syncs to your account and appears in the Claude app on iPhone and Android automatically.</li></ol>
+  <h4>First setup &amp; daily use</h4>
+  <p>Say <em>"Use the dresslyn skill — here are my clothes"</em>, send photos a few at a time, confirm tags. Then daily prompts above just work; <em>"Export my wardrobe as Dresslyn JSON"</em> moves the list to the web app.</p>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Mobile AI apps</p><h2>Gemini &amp; <em>ChatGPT</em></h2><hr class="rule">
+  <h3>Gemini (iPhone / Android / web)</h3>
+  <h4>Install</h4>
+  <ol><li>Get <code>dist/gemini-skill.md</code> from the project.</li>
+  <li>In Gemini: <strong>Customize → Skills → Create</strong>, upload the file and save. This works from the mobile app or the web.</li>
+  <li>Call it with <code>/dresslyn</code> (or <code>@dresslyn</code>) in any chat, or let Gemini pick it up automatically when you ask about outfits.</li></ol>
+  <h4>First setup &amp; daily use</h4>
+  <p>Send clothing photos in chat and confirm the tags Gemini suggests, exactly like the shared workflow on the previous page. Then ask each morning: <em>"What should I wear to office today? 28°C"</em>, <em>"Shuffle, something else"</em>, <em>"I wore the navy shirt today."</em> Export/import with the web app uses the same Dresslyn JSON.</p>
+  <h4>Automatic morning outfit (Tasks)</h4>
+  <ol><li>Switch Gemini to <strong>Task</strong> mode.</li>
+  <li>Ask: <em>"Every weekday at 7:30 AM, use the dresslyn skill to pick my office outfit for today's weather and my calendar, and send it to me."</em></li>
+  <li>Confirm the schedule Gemini proposes. You wake up to an outfit pick; reply <em>"Shuffle"</em> if you want an alternative.</li></ol>
+  <p class="small">Note: Gemini skills run as instructions plus your files — they can't run scripts that need internet access. Dresslyn's skill is written that way, so nothing is missing.</p>
+  <h3>ChatGPT (iPhone / Android / web)</h3>
+  <h4>Install</h4>
+  <ol><li>Get <code>dist/chatgpt-plugin.zip</code> from the project.</li>
+  <li>On the web, open <strong>Plugins</strong>, add the zip and install it. The bundled Dresslyn skill then works in Chat and in the ChatGPT mobile app; call it with <code>@dresslyn</code>.</li></ol>
+  <div class="note"><strong>Experimental:</strong> ChatGPT plugin packaging rules change often. If the upload is rejected, check OpenAI's current plugin documentation before relying on this route — and use the fallback below, which works today.</div>
+  <h4>Fallback that always works</h4>
+  <p>Open <code>dist/any-ai-prompt.txt</code>, copy the text, and paste it into a new ChatGPT chat (or a Project's instructions) with <em>"Follow these instructions as my stylist."</em> Then send clothing photos, confirm tags, and use the same daily prompts. Export/import with the web app is the same Dresslyn JSON.</p>
+  <h4>Daily use</h4>
+  <div class="prompt">"@dresslyn What should I wear to office today? 28°C" · "Add this shirt" · "I wore the navy shirt today"</div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Mobile AI apps &amp; desktop</p><h2>Muse, any AI &amp; <em>desktop agents</em></h2><hr class="rule">
+  <h3>Muse (iPhone / Android / web)</h3>
+  <h4>Install</h4>
+  <ol><li>Open <code>dist/muse-install-prompt.txt</code> and copy the text.</li>
+  <li>Send it to your Muse in chat. Muse installs the Dresslyn skill on its own computer and sets up your wardrobe for you — no uploads or settings screens.</li>
+  <li>It works the same from the Muse app on iPhone, Android and the web, because the setup lives with your Muse, not on one phone.</li></ol>
+  <h4>First setup &amp; daily use</h4>
+  <p>Send photos of your clothes in the chat; Muse tags them, confirms with you, and keeps the wardrobe list. Then it's just messages: <em>"What should I wear to office today? 28°C"</em>, <em>"Add this shirt"</em>, <em>"Shuffle, something else"</em>, <em>"I wore the navy shirt today."</em> Ask Muse to export the Dresslyn JSON to move the wardrobe into the web app, or send it an exported backup to import.</p>
+  <h3>Any other AI</h3>
+  <p>Paste <code>dist/any-ai-prompt.txt</code> into any chat, project or custom-assistant instructions. It carries the full stylist workflow — photo tagging, wardrobe list, daily matching, worn-history and the JSON format — so almost any AI app becomes a Dresslyn stylist.</p>
+  <h3>Desktop agents (recap)</h3>
+  <p>For Claude Code, Codex, Gemini CLI, GitHub Copilot, Cursor and other Agent Skills-compatible tools:</p>
+  <pre><code>npx skills add praveen-kumar-rajendran/dresslyn</code></pre>
+  <p class="small">Repository: <a href="https://github.com/praveen-kumar-rajendran/dresslyn">https://github.com/praveen-kumar-rajendran/dresslyn</a></p>
+  <p>Then tell your agent: <strong>"Set up my dress app."</strong> It serves the web app locally, configures the local MCP server, helps connect your AI, and imports your wardrobe.</p>
+  <h3>Local MCP server</h3>
+  <pre><code>node mcp/server.mjs</code></pre>
+  <p>Tools: <code>list_wardrobe</code>, <code>add_item</code>, <code>suggest_outfit</code>, <code>log_worn</code>, <code>wardrobe_stats</code>. The wardrobe file comes from <code>DRESSLYN_DATA</code> or <code>./wardrobe.json</code>. Per-agent configuration snippets are in <code>mcp/README.md</code>. It runs only on your computer and makes no network calls.</p>
+  <div class="note">Whichever door you use, the wardrobe JSON is the same — start in a chat, move to the web app, or let a desktop agent manage it. Nothing is locked in.</div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Privacy &amp; help</p><h2>Private by <em>design</em></h2><hr class="rule">
+  <ul>
+    <li>No backend, no accounts, no analytics, no tracking.</li>
+    <li>Wardrobe photos live in your browser on your device (or your local <code>wardrobe.json</code> for MCP).</li>
+    <li>Daily matching sends your AI only item names/tags, occasion and weather. Tagging sends the single photo you choose.</li>
+    <li>AI calls go from your device directly to the provider you connected, with your key. Keys never leave the device except to that provider.</li>
+    <li>Optional city weather uses the free Open-Meteo API with no key and no account.</li>
+  </ul>
+  <h3>FAQ &amp; troubleshooting</h3>
+  <p><strong>Demo clothes are mixed with mine.</strong> Tap <strong>Clear demo</strong> on the Today banner.</p>
+  <p><strong>Ollama / LM Studio test fails.</strong> Enable CORS (allow this site's origin in Ollama; "Enable CORS" in LM Studio), restart the local server, and open Dresslyn on the same computer.</p>
+  <p><strong>AI errors or slow replies.</strong> Re-check the preset, base URL and model names, then test again. Free models rotate and rate-limit; rules fallback keeps matching working.</p>
+  <p><strong>iPhone app looks reset.</strong> iOS can clear website data, and Safari and the home-screen app may not share storage. Install first, add clothes in the installed app, and export backups regularly.</p>
+  <p><strong>New phone or computer.</strong> Export the backup JSON on the old device, import it on the new one, and reconnect your AI (keys are not backed up).</p>
+  <p><strong>No install option.</strong> Use Safari on iPhone/iPad and Chrome/Edge on Android/Windows; in-app browsers often hide install options.</p>
+  <hr class="rule">
+  <p class="small">Dresslyn is MIT-licensed open source. This guide is generated from <code>docs/user-guide.html</code>; the full install reference is <code>docs/INSTALL.md</code>.</p>
+</section>
+
+</body></html>
