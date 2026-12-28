@@ -42,6 +42,14 @@ function demoItems() {
     d("Camel overcoat", "layer", "camel", "#b98d5e", "solid", ["office", "date", "travel"], ["winter"], 4),
     d("Denim jacket", "layer", "blue", "#3d5a80", "solid", ["casual", "travel"], ["winter", "rainy"], 2),
     d("Steel-strap watch", "accessory", "silver", "#9aa3ad", "solid", ["office", "date", "party"], ["all"], 4, true),
+    d("Sage wrap dress", "dress", "olive", "#7d8b5e", "solid", ["date", "party", "casual"], ["summer", "all"], 3, true),
+    d("Cream knit top", "top", "cream", "#efe3cf", "textured", ["office", "casual", "date"], ["all"], 3),
+    d("Floral midi skirt", "bottom", "maroon", "#8a4252", "floral", ["casual", "date", "party"], ["summer", "all"], 3),
+    d("Black wide-leg trousers", "bottom", "black", "#202027", "solid", ["office", "date", "party"], ["all"], 4, true),
+    d("Blush ballet flats", "shoes", "tan", "#d9a08c", "solid", ["office", "casual", "date"], ["all"], 3),
+    d("Cream cardigan", "layer", "cream", "#e8dcc4", "textured", ["office", "casual", "travel"], ["winter", "all"], 3),
+    d("Gold hoop earrings", "accessory", "tan", "#c9a24b", "solid", ["date", "party", "casual"], ["all"], 3),
+    d("Canvas tote bag", "accessory", "beige", "#d8c9a8", "solid", ["casual", "travel", "office"], ["all"], 2),
     d("Brown leather belt", "accessory", "brown", "#6b4429", "solid", ["office", "casual"], ["all"], 3),
   ];
 }
