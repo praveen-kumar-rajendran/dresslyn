@@ -226,9 +226,15 @@ $("#clearDemoBtn").addEventListener("click", () => {
   items = items.filter(i => !i.demo); save(LS.items, items); renderWardrobe();
   toast("Demo pieces cleared. Your wardrobe is all yours now.");
 });
-$("#loadDemoBtn").addEventListener("click", () => {
-  items = [...items, ...demoItems()]; save(LS.items, items); renderWardrobe(); toast("Demo wardrobe loaded.");
-});
+function restoreDemo() {
+  const have = new Set(items.filter(i => i.demo).map(i => i.name));
+  const add = demoItems().filter(styleFits).filter(i => !have.has(i.name));
+  if (!add.length) { toast("Demo wardrobe is already loaded."); return; }
+  items = [...items, ...add]; save(LS.items, items); renderWardrobe();
+  toast(`Demo restored — ${add.length} sample pieces added.`);
+}
+$("#loadDemoBtn").addEventListener("click", restoreDemo);
+$("#restoreDemoBtn").addEventListener("click", restoreDemo);
 
 /* ---------------- add / edit form ---------------- */
 function chipValues(containerId) { return $$(`#${containerId} .chip.is-active`).map(c => c.dataset.val); }
