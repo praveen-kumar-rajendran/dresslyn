@@ -38,6 +38,19 @@
   </div>
 </header>
 
+<div id="styleOverlay" class="style-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="styleTitle">
+  <div class="style-card">
+    <p class="eyebrow">Welcome to Dresslyn</p>
+    <h1 id="styleTitle">What do you wear?</h1>
+    <p class="note">So matching only suggests clothes that fit your wardrobe. Change anytime in the AI Hub.</p>
+    <div class="style-choices">
+      <button class="btn btn-primary btn-lg" data-style="men" type="button">Menswear</button>
+      <button class="btn btn-primary btn-lg" data-style="women" type="button">Womenswear</button>
+      <button class="btn btn-ghost btn-lg" data-style="both" type="button">Both</button>
+    </div>
+  </div>
+</div>
+
 <main id="app" class="shell" tabindex="-1">
 
   <!-- ============ TODAY ============ -->
@@ -273,6 +286,16 @@
       </div>
       <p id="aiNote" class="note" aria-live="polite"></p>
     </form>
+
+    <div class="panel">
+      <h2>Your style</h2>
+      <p class="note">Matching and demo clothes follow this. Your own added pieces are always included.</p>
+      <div class="chip-row">
+        <button class="chip" data-style="men" type="button">Menswear</button>
+        <button class="chip" data-style="women" type="button">Womenswear</button>
+        <button class="chip" data-style="both" type="button">Both</button>
+      </div>
+    </div>
 
     <div class="panel">
       <h2>Your data, your device</h2>

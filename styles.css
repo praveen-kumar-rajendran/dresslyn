@@ -278,3 +278,8 @@ h1,h2{text-wrap:balance}
 #tempInput,.outfit-card .slot-label{font-variant-numeric:tabular-nums}
 .outfit-card::before{border-style:dashed;border-color:rgba(246,241,234,.3)}
 .item-visual img{content-visibility:auto}
+
+.style-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(23,20,18,.55)}
+.style-overlay[hidden]{display:none}
+.style-card{background:var(--surface,#fff);color:var(--text,#171412);border-radius:20px;padding:28px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.style-choices{display:grid;gap:12px;margin-top:20px}

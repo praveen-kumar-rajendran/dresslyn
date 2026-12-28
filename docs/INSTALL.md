@@ -8,6 +8,8 @@ Prefer a printable guide? See [Dresslyn-User-Guide.pdf](Dresslyn-User-Guide.pdf)
 
 Dresslyn has no server and no accounts. Pick the door that fits how you already use AI — you can use several; the wardrobe JSON format is the same everywhere.
 
+**First open:** Dresslyn asks *Menswear / Womenswear / Both* so demo clothes and matching fit your wardrobe. Change anytime in the AI Hub.
+
 ## Where is the app screen (UI)?
 
 Dresslyn can be used in two ways: as a **visual app with a screen** (wardrobe grid, outfit cards and buttons), or as a **chat stylist inside your AI app** (words only, no Dresslyn screen). Here is exactly where you see what:

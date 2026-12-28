@@ -1,5 +1,5 @@
 /* Dresslyn service worker — offline app shell, relative paths for any subpath hosting. */
-const CACHE = "dresslyn-v5";
+const CACHE = "dresslyn-v6";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest",
   "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png"];
 

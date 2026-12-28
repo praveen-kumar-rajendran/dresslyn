@@ -10,6 +10,8 @@ Dresslyn runs everywhere — Windows, Mac, iPhone and Android — with no server
 >
 > **Guides:** [Install guide](docs/INSTALL.md) · [PDF user guide](docs/Dresslyn-User-Guide.pdf) · [Guide source](docs/user-guide.html)
 
+**First open:** Dresslyn asks *Menswear / Womenswear / Both* so demo clothes and matching fit your wardrobe. Change anytime in the AI Hub.
+
 ## Where is the app screen (UI)?
 
 Dresslyn can be used in two ways: as a **visual app with a screen** (wardrobe grid, outfit cards and buttons), or as a **chat stylist inside your AI app** (words only, no Dresslyn screen). Here is exactly where you see what:

@@ -6,7 +6,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const todayISO = () => new Date().toISOString().slice(0, 10);
 
-const LS = { items: "dresslyn.items.v1", outfits: "dresslyn.outfits.v1", ai: "dresslyn.ai.v1", seeded: "dresslyn.seeded.v1" };
+const LS = { items: "dresslyn.items.v1", outfits: "dresslyn.outfits.v1", ai: "dresslyn.ai.v1", seeded: "dresslyn.seeded.v1", style: "dresslyn.style.v1" };
 const load = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; } catch { return fb; } };
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
@@ -17,6 +17,7 @@ let occasion = "office";
 let currentOutfit = null; // {itemIds, why, source}
 let pendingPhoto = ""; // data URL being edited
 let shuffleSeed = 0;
+let stylePref = load(LS.style, ""); // "men" | "women" | "both"
 
 const FORMALITY_LABEL = ["", "1 · very casual", "2 · casual", "3 · smart casual", "4 · smart", "5 · formal"];
 const OCCASION_FORMALITY = { office: 4, casual: 2, date: 3, travel: 2, party: 4 };
@@ -26,7 +27,7 @@ const TYPE_LABEL = { top: "Top", bottom: "Bottom", shoes: "Shoes", layer: "Layer
 function demoItems() {
   const d = (name, type, color, hex, pattern, occasions, seasons, formality, favourite) =>
     ({ id: uid() + name.length, name, type, color, colorHex: hex, pattern, occasions, seasons, formality, favourite: !!favourite, image: "", demo: true, wears: [] });
-  return [
+  const list = [
     d("Navy Oxford shirt", "top", "navy", "#1e3a5f", "solid", ["office", "date"], ["all"], 4, true),
     d("White linen shirt", "top", "white", "#f2ede3", "solid", ["office", "casual", "travel"], ["summer"], 3),
     d("Olive crew-neck tee", "top", "olive", "#5b6236", "solid", ["casual", "travel"], ["summer"], 1),
@@ -52,9 +53,25 @@ function demoItems() {
     d("Canvas tote bag", "accessory", "beige", "#d8c9a8", "solid", ["casual", "travel", "office"], ["all"], 2),
     d("Brown leather belt", "accessory", "brown", "#6b4429", "solid", ["office", "casual"], ["all"], 3),
   ];
+  const WOMEN = ["Sage wrap dress","Cream knit top","Floral midi skirt","Black wide-leg trousers","Blush ballet flats","Cream cardigan","Gold hoop earrings"];
+  const MEN = ["Navy Oxford shirt","Maroon checked shirt","Black polo","Charcoal formal trousers","Beige chinos","Tan suede loafers","Black derby shoes","Camel overcoat","Brown leather belt"];
+  list.forEach(i => i.audience = WOMEN.includes(i.name) ? "women" : MEN.includes(i.name) ? "men" : "both");
+  return list;
 }
-if (!localStorage.getItem(LS.seeded) && items.length === 0) {
-  items = demoItems(); save(LS.items, items); localStorage.setItem(LS.seeded, "1");
+const styleFits = i => !stylePref || stylePref === "both" || !i.audience || i.audience === "both" || i.audience === stylePref;
+function setStyle(pref) {
+  stylePref = pref; save(LS.style, pref);
+  const before = items.length;
+  items = items.filter(i => !i.demo || styleFits(i));
+  if (items.length === 0) { items = demoItems().filter(styleFits); localStorage.setItem(LS.seeded, "1"); }
+  save(LS.items, items);
+  document.querySelectorAll("[data-style]").forEach(b => b.classList.toggle("is-active", b.dataset.style === pref));
+  $("#styleOverlay").hidden = true;
+  renderWardrobe();
+  toast(pref === "both" ? "Showing menswear + womenswear." : `Matching ${pref === "men" ? "menswear" : "womenswear"} only. Change anytime in AI Hub.`);
+}
+if (stylePref && !localStorage.getItem(LS.seeded) && items.length === 0) {
+  items = demoItems().filter(styleFits); save(LS.items, items); localStorage.setItem(LS.seeded, "1");
 }
 
 /* ---------------- toast ---------------- */
@@ -353,7 +370,7 @@ function itemScore(item, occ, wx) {
   return s;
 }
 function pickBest(type, occ, wx, chosen) {
-  const pool = items.filter(i => i.type === type);
+  const pool = items.filter(i => i.type === type && styleFits(i));
   if (!pool.length) return null;
   return pool.map(it => {
     let s = itemScore(it, occ, wx);
@@ -564,7 +581,7 @@ $("#autoTagBtn").addEventListener("click", async () => {
 
 /* AI outfit + stylist chat */
 function wardrobeContext() {
-  return items.map(i => ({ id: i.id, name: i.name, type: i.type, color: i.color, pattern: i.pattern,
+  return items.filter(styleFits).map(i => ({ id: i.id, name: i.name, type: i.type, color: i.color, pattern: i.pattern,
     occasions: i.occasions, seasons: i.seasons, formality: i.formality, favourite: i.favourite,
     lastWornDaysAgo: wornDaysAgo(i) === Infinity ? null : wornDaysAgo(i) }));
 }
@@ -575,7 +592,7 @@ $("#aiGenerateBtn").addEventListener("click", async () => {
   $("#outfitResult").innerHTML = `<div class="panel center"><p>Your AI stylist is looking through your wardrobe…</p></div>`;
   try {
     const text = await aiChat([
-      { role: "system", content: "You are a sharp personal stylist. Pick one outfit ONLY from the wardrobe items given, by id. Respect occasion, weather, colour harmony, and avoid items worn in the last 2 days unless nothing else fits. Reply with ONLY JSON." },
+      { role: "system", content: `The user wears ${stylePref === "men" ? "menswear" : stylePref === "women" ? "womenswear" : "menswear and womenswear"}. You are a sharp personal stylist. Pick one outfit ONLY from the wardrobe items given, by id. Respect occasion, weather, colour harmony, and avoid items worn in the last 2 days unless nothing else fits. Reply with ONLY JSON.` },
       { role: "user", content: `Occasion: ${occasion}. Weather: ${wx.temp}°C, ${wx.condition}. Wardrobe: ${JSON.stringify(wardrobeContext())}\nReply JSON: {"itemIds":["id",...],"why":"2-3 sentences explaining the match"}` },
     ]);
     const parsed = parseJSON(text);
@@ -602,13 +619,20 @@ $("#chatForm").addEventListener("submit", async e => {
   pending.className = "bubble ai"; pending.textContent = "Thinking…"; log.appendChild(pending);
   try {
     const reply = await aiChat([
-      { role: "system", content: `You are the user's personal stylist inside Dresslyn. Only suggest clothes from this wardrobe: ${JSON.stringify(wardrobeContext())}. Occasion: ${occasion}, weather ${wx.temp}°C ${wx.condition}. Be concise, specific, name the exact pieces.` },
+      { role: "system", content: `The user wears ${stylePref === "men" ? "menswear" : stylePref === "women" ? "womenswear" : "menswear and womenswear"}. You are the user's personal stylist inside Dresslyn. Only suggest clothes from this wardrobe: ${JSON.stringify(wardrobeContext())}. Occasion: ${occasion}, weather ${wx.temp}°C ${wx.condition}. Be concise, specific, name the exact pieces.` },
       { role: "user", content: msg },
     ]);
     pending.textContent = reply.trim();
   } catch (err) { pending.className = "bubble err"; pending.textContent = err.message; }
   log.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
+
+/* ---------------- style preference ---------------- */
+document.querySelectorAll("[data-style]").forEach(b => {
+  b.classList.toggle("is-active", b.dataset.style === stylePref);
+  b.addEventListener("click", () => setStyle(b.dataset.style));
+});
+if (!stylePref) $("#styleOverlay").hidden = false;
 
 /* ---------------- data wipe / install / boot ---------------- */
 $("#clearAllBtn").addEventListener("click", () => {
