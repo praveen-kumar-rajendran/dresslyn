@@ -12,11 +12,20 @@ the user explicitly chooses to share a specific item.
 
 ## Version and updates
 
-This skill is Dresslyn **v1.1.0**. Installed skill copies do not update
+**Updating never deletes the wardrobe.** The skill is only instructions; the
+user's photos and wardrobe data live separately (PWA: on their device;
+desktop/MCP: their local wardrobe file; mobile chat: their AI account/chat).
+When updating or reinstalling, never delete, reset or overwrite wardrobe
+data, photos, saved outfits or wear history. Before any update that touches
+files, keep a backup copy of the wardrobe data first, then verify the
+wardrobe still loads after the update and tell the user it was retained.
+
+
+This skill is Dresslyn **v1.1.1**. Installed skill copies do not update
 themselves automatically in most apps, so check for updates: when you have
 internet access and the user starts a Dresslyn session, fetch
 https://praveen-kumar-rajendran.github.io/dresslyn/VERSION and compare it
-with v1.1.0. If a newer version exists, tell the user once, briefly, and
+with v1.1.1. If a newer version exists, tell the user once, briefly, and
 give the update route for their app:
 
 - Desktop agents: re-run `npx skills add praveen-kumar-rajendran/dresslyn`

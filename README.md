@@ -151,3 +151,6 @@ MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Praveen Kumar.
 - ChatGPT (experimental): https://praveen-kumar-rajendran.github.io/dresslyn/dist/chatgpt-plugin.zip
 - Muse: https://praveen-kumar-rajendran.github.io/dresslyn/dist/muse-install-prompt.txt
 - Any other AI: https://praveen-kumar-rajendran.github.io/dresslyn/dist/any-ai-prompt.txt
+
+
+**Updating never deletes your wardrobe.** App/skill updates replace code and instructions only — your photos and wardrobe data stay where they are (device / local file / your AI chat). Still, export a backup before big updates.
