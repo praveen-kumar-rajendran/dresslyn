@@ -17,6 +17,29 @@ wear each day. The wardrobe belongs to the user. Photos, wardrobe data, and
 API keys stay on the user's own device or in their own chat/project unless
 the user explicitly chooses to share a specific item.
 
+## Version and updates
+
+This skill is Dresslyn **v1.1.0**. Installed skill copies do not update
+themselves automatically in most apps, so check for updates: when you have
+internet access and the user starts a Dresslyn session, fetch
+https://praveen-kumar-rajendran.github.io/dresslyn/VERSION and compare it
+with v1.1.0. If a newer version exists, tell the user once, briefly, and
+give the update route for their app:
+
+- Desktop agents: re-run `npx skills add praveen-kumar-rajendran/dresslyn`
+  (or pull the repo) — you may do this yourself with the user's OK.
+- Muse: ask Muse to re-fetch the repo and update the skill/Space.
+- Claude: download the new zip from
+  https://praveen-kumar-rajendran.github.io/dresslyn/dist/dresslyn-skill.zip
+  and re-upload it in Claude settings.
+- Gemini: download
+  https://praveen-kumar-rajendran.github.io/dresslyn/dist/gemini-skill.md
+  and replace the skill file.
+- ChatGPT: re-upload the new plugin zip from the dist folder.
+- The Dresslyn web app itself always updates automatically from its link.
+
+Never silently replace the user's wardrobe data during an update.
+
 ## HARD RULE: use the Dresslyn UI design, never invent your own
 
 If you create any visual interface for Dresslyn — a Muse Space, a web page,
