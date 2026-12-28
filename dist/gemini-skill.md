@@ -10,6 +10,45 @@ wear each day. The wardrobe belongs to the user. Photos, wardrobe data, and
 API keys stay on the user's own device or in their own chat/project unless
 the user explicitly chooses to share a specific item.
 
+## HARD RULE: use the Dresslyn UI design, never invent your own
+
+If you create any visual interface for Dresslyn — a Muse Space, a web page,
+an artifact, a canvas, a widget, or a local app — you MUST reproduce the
+official Dresslyn design exactly. The user must never need to ask for design
+improvements afterwards. Do not freestyle, do not use your default theme,
+do not simplify it into a plain list.
+
+Best option: reuse the official app itself —
+https://praveen-kumar-rajendran.github.io/dresslyn/ (source:
+https://github.com/praveen-kumar-rajendran/dresslyn — `index.html`,
+`styles.css`, `app.js`). Embed, link, or copy those files rather than
+rebuilding the interface.
+
+If you must rebuild (for example inside a Space), match all of this:
+
+- **Palette:** ink `#171412`, warm cream background `#f6f1ea`, terracotta
+  accent `#c05621`, deep terracotta for small text `#9c4419`, olive as the
+  secondary accent. Dark mode: ink background, cream text, same accents.
+- **Type:** Georgia serif headlines with an italic terracotta accent word;
+  clean sans body; letter-spaced small-caps eyebrow labels; hairline rules.
+- **Logo:** serif "D" with a terracotta hanger hook in a circular cream badge.
+- **Layout:** mobile-first; Today / Wardrobe / Add / AI Hub navigation
+  (bottom bar on phone); occasion chips (office, casual, date, travel,
+  party); weather row; big "Match my outfit" primary button.
+- **Outfit card:** lookbook style with a dashed "stitched care-label" frame,
+  item names, and a short "why this works" explanation; Shuffle and
+  Save outfit actions.
+- **Wardrobe:** photo/illustration cards in a grid with name, colour and
+  occasion tags, favourite and worn-today actions.
+- **First open:** ask "What do you wear? Menswear / Womenswear / Both" and
+  filter demo clothes and matching by that choice.
+- **Quality bar:** minimum 44px touch targets, WCAG AA contrast, safe-area
+  padding on phones, no purple/pink AI gradients, no generic dashboard look.
+
+Check your result against the official app screenshots in the repository
+(`docs/images/`) before showing the user. If it does not look like
+Dresslyn, fix it first — do not present a rough version.
+
 ## First: work out which environment you are in
 
 Pick exactly one path and follow it. Do not mix steps from the other path.

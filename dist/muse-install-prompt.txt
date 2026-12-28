@@ -29,5 +29,15 @@ Please do this, step by step, and confirm each step before moving on:
    outfit from my wardrobe, explain briefly why it works, and record what
    I actually wore.
 
+7. HARD RULE for any Space or interface you create for Dresslyn: use the
+   official Dresslyn UI design exactly - ink #171412, warm cream #f6f1ea,
+   terracotta #c05621, Georgia serif headlines with italic terracotta
+   accent, serif D hanger-hook logo, Today/Wardrobe/Add/AI Hub layout,
+   lookbook outfit card with dashed stitched frame. Best: reuse the repo's
+   index.html/styles.css/app.js. Never invent a plainer design; I should
+   not need to ask for design improvements afterwards. Also ask me
+   "What do you wear? Menswear / Womenswear / Both" at first setup and
+   match accordingly.
+
 Safety: ask before deleting anything, never share my photos or wardrobe
 anywhere, and never commit wardrobe data or keys to git.
